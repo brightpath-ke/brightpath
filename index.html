@@ -2,20 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BrightPath Academy</title>
 <meta name="theme-color" content="#0b3d91">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="IMG-20261227-WA0437.jpg">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#eef4ff;color:#17233b;min-height:100vh}
-.hero{background:linear-gradient(135deg,#0b3d91,#0ea5a4);color:#fff;text-align:center;padding:44px 20px 54px;border-radius:0 0 28px 28px}
-.hero img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+body{margin:0;background:#eef4ff;color:#123}
+.hero{background:linear-gradient(135deg,#0b3d91,#1677ff);color:#fff;text-align:center;padding:36px 20px 52px}
+.hero img{width:96px;height:96px;border-radius:24px;object-fit:cover}
 .hero h1{margin:16px 0 6px;font-size:28px}
 .hero p{margin:0;opacity:.92}
-.wrap{max-width:520px;margin:-28px auto 30px;padding:0 16px}
-.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-a.btn{display:block;text-decoration:none;text-align:center;padding:17px;border-radius:14px;font-size:17px;font-weight:bold;margin-top:12px}
+.wrap{max-width:520px;margin:-28px auto 32px;padding:0 16px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+a.btn{display:block;text-decoration:none;text-align:center;padding:16px;border-radius:14px;font-weight:bold;margin:12px 0}
 .apply{background:#0b3d91;color:#fff}
-.admin{background
+.admin{background:#e8f0ff;color:#0b3d91}
+</style>
+</head>
+<body>
+<div class="hero">
+<img src="IMG-20261227-WA0437.jpg" alt="BrightPath Academy">
+<h1>BrightPath Academy</h1>
+<p>Admissions Open</p>
+</div>
+<div class="wrap"><div class="card">
+<h2>Welcome</h2>
+<p>Apply for admission at BrightPath Academy.</p>
+<a class="btn apply" href="#">Apply Now</a>
+<a class="btn admin" href="#">Admin</a>
+</div></div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script>
+</body>
+</html>
