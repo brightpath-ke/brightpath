@@ -209,6 +209,7 @@ window.GRADE1["Creative Activities"]=[
 ["A house drawing needs a?","Roof","Wheel","Wing","Houses have roofs."],
 ["Blue and yellow make?","Green","Red","Pink","Blue plus yellow makes green."],
 ["Keep artwork?","Clean","Dirty","Torn","Clean work looks good."]
+];
 window.GRADE1["CRE"]=[
 ["Who created the world?","God","Man","Angel","God created heaven and earth."],
 ["God created us in His?","Image","House","School","We are made in God's image."],
