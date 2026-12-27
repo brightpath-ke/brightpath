@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrightPath Quiz</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f7fb;color:#222}
+header{background:#0b3d91;color:#fff;text-align:center;padding:24px 16px}
+main{max-width:560px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.btn{display:block;width:100%;text-align:center;background:#f5b301;color:#111;padding:15px;border-radius:12px;border:0;font-weight:bold;font-size:16px;margin-top:12px;box-sizing:border-box}
+.btn.blue{background:#0b3d91;color:#fff}
+.btn.opt{background:#eef3fb;text-align:left}
+.btn.correct{background:#c8f2d0}
+.btn.wrong{background:#ffd2d2}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+#explain{background:#fff8db;border-radius:12px;padding:14px;margin-top:14px;display:none}
+</style>
+</head>
+<body>
+<header><h1>🎓 BrightPath Quiz</h1><p id="subtitle">Chagua Grade na Subject</p></header>
+<main>
+<section class="card" id="menu">
+<h2>Grade 1</h2>
+<div id="subjects"></div>
+</section>
+<section class="card" id="quiz" style="display:none">
+<p id="progress"></p>
+<h2 id="question"></h2>
+<div id="options"></div>
+<div id="explain"></div>
+<button class="btn blue" id="nextBtn" style="display:none">Swali Linalofuata ➡️</button>
+<button class="btn" onclick="location.reload()">⬅️ Rudi kwa Subjects</button>
+</section>
+<section class="card" id="lock" style="display:none">
+<h2>🔒 Maswali 6 hadi 40 yamefungwa</h2>
+<p>Maswali 5 ya kwanza ni bure. Weka code uliyopewa kufungua yote 40.</p>
+<input id="codeInput" placeholder="Weka code uliyopewa">
+<button class="btn blue" onclick="unlock()">Fungua Maswali Yote</button>
+<p id="lockMsg"></p>
+</section>
+</main>
+<script>window.onerror=function(m,s,l){alert("ERROR: "+m+" line "+l)}</script>
+<script src="grade1.js"></script>
+<script>
+let questions=[],index=0,score=0;
+let unlocked=localStorage.getItem("brightpathUnlocked")==="yes";
+const box=document.getElementById("subjects");
+Object.keys(window.GRADE1).forEach(function(name){
+let b=document.createElement("button");
+b.className="btn blue";
+b.textContent=name+" (40)";
+b.onclick=function(){start(name)};
+box.appendChild(b);
+});
+function start(name){
+questions=window.GRADE1[name];index=0;score=0;
+document.getElementById("menu").style.display="none";
+document.getElementById("quiz").style.display="block";
+document.getElementById("subtitle").textContent="Grade 1 - "+name;
+show();
+}
+function show(){
+if(index>=5&&!unlocked){
+document.getElementById("quiz").style.display="none";
+document.getElementById("lock").style.display="block";return;
+}
+if(index>=questions.length){
+document.getElementById("progress").textContent="Umamaliza!";
+document.getElementById("question").textContent="Score: "+score+" / "+questions.length;
+document.getElementById("options").innerHTML="";
+document.getElementById("explain").style.display="block";
+document.getElementById("explain").textContent=score>=30?"Hongera sana! 🌟":score>=20?"Vizuri, endelea!":"Usikate tamaa, jaribu tena!";
+document.getElementById("nextBtn").style.display="none";return;
+}
+let q=questions[index];
+document.getElementById("progress").textContent="Swali "+(index+1)+" / 40  Score: "+score;
+document.getElementById("question").textContent=q[0];
+document.getElementById("explain").style.display="none";
+document.getElementById("nextBtn").style.display="none";
+let opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5});
+let div=document.getElementById("options");div.innerHTML="";
+opts.forEach(function(opt){
+let b=document.createElement("button");
+b.className="btn opt";b.textContent=opt;
+b.onclick=function(){answer(b,opt,q)};
+div.appendChild(b);
+});
+}
+function answer(btn,opt,q){
+document.querySelectorAll(".opt").forEach(function(b){
+b.disabled=true;
+if(b.textContent===q[1])b.className="btn opt correct";
+});
+if(opt===q[1]){score++;document.getElementById("explain").textContent="✅ Sahihi! "+q[4]}
+else{btn.className="btn opt wrong";document.getElementById("explain").textContent="❌ Jibu sahihi ni "+q[1]+". "+q[4]}
+document.getElementById("explain").style.display="block";
+document.getElementById("nextBtn").style.display="block";
+}
+document.getElementById("nextBtn").onclick=function(){index++;show()};
+function unlock(){
+let code=document.getElementById("codeInput").value.trim().toUpperCase();
+if(code==="FAHIMAHARE9269"){
+unlocked=true;
+localStorage.setItem("brightpathUnlocked","yes");
+document.getElementById("lock").style.display="none";
+document.getElementById("quiz").style.display="block";show();
+}else{document.getElementById("lockMsg").textContent="❌ Code si sahihi."}
+}
+</script>
+</body>
+</html>
