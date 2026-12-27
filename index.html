@@ -27,6 +27,7 @@ input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1px solid #c
 <section class="card">
 <h2>Welcome</h2>
 <p>Apply for admission, check fees, or contact us.</p>
+<button class="btn green" id="installBtn">📲 Install App</button>
 <a class="btn" href="#apply">Apply Now</a>
 <a class="btn blue" href="#fees">Fees</a>
 <a class="btn blue" href="#contact">Contact</a>
@@ -44,50 +45,4 @@ input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1px solid #c
 <input id="parentEmail" type="email">
 <label>Darasa Analoomba</label>
 <select id="className" required>
-<option value="">Chagua darasa</option>
-<option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
-<option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
-<option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
-<option>Form 2</option><option>Form 3</option><option>Form 4</option>
-</select>
-<label>Shule Anatoka</label>
-<input id="oldSchool">
-<label>Ujumbe Mwingine</label>
-<textarea id="message" rows="3"></textarea>
-<button class="btn green" type="submit">Tuma kwa WhatsApp</button>
-<button class="btn blue" type="button" onclick="sendEmail()">Tuma kwa Email</button>
-</form>
-</section>
-<section class="card" id="fees">
-<h2>Fees</h2>
-<p>Wasiliana nasi kwa fees za darasa lako.</p>
-</section>
-<section class="card" id="contact">
-<h2>Contact</h2>
-<p>WhatsApp: 0140839027</p>
-<p>Email: nabilkasina9269@gmail.com</p>
-</section>
-</main>
-<script>
-function getText(){
-return "BrightPath Application\n"+
-"Jina la Mwanafunzi: "+document.getElementById("studentName").value+"\n"+
-"Jina la Mzazi: "+document.getElementById("parentName").value+"\n"+
-"Simu: "+document.getElementById("phoneNumber").value+"\n"+
-"Email: "+document.getElementById("parentEmail").value+"\n"+
-"Darasa: "+document.getElementById("className").value+"\n"+
-"Shule Anatoka: "+document.getElementById("oldSchool").value+"\n"+
-"Ujumbe: "+document.getElementById("message").value;
-}
-document.getElementById("appForm").onsubmit=function(e){
-e.preventDefault();
-window.open("https://wa.me/254140839027?text="+encodeURIComponent(getText()),"_blank");
-};
-function sendEmail(){
-location.href="mailto:nabilkasina9269@gmail.com?subject="+
-encodeURIComponent("BrightPath Application")+"&body="+encodeURIComponent(getText());
-}
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
-</script>
-</body>
-</html>
+<option value="">Chagua darasa</option
