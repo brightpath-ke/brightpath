@@ -94,7 +94,7 @@ b.disabled=true;
 if(b.textContent===q[1])b.className="btn opt correct";
 });
 if(opt===q[1]){score++;document.getElementById("explain").textContent="✅ Sahihi! "+q[4]}
-else{btn.className="btn opt wrong";document.getElementById("explain").textContent="❌ Jibu sahihi ni "+q[1]+". "+q[4]}
+else{let m=JSON.parse(localStorage.bp_mistakes||'[]');if(!m.find(x=>x.q==q[0])){let o=[q[1],q[2],q[3]].sort(()=>Math.random()-.5);m.push({id:q[0],q:q[0],opts:o,ans:o.indexOf(q[1]),streak:0,due:Date.now()});localStorage.bp_mistakes=JSON.stringify(m)}btn.className="btn opt wrong";document.getElementById("explain").textContent="❌ Jibu sahihi ni "+q[1]+". "+q[4]}
 document.getElementById("explain").style.display="block";
 document.getElementById("nextBtn").style.display="block";
 }
@@ -110,4 +110,4 @@ document.getElementById("quiz").style.display="block";show();
 }
 </script>
 </body>
-</html>
+<a href="makosa.html" style="position:fixed;bottom:15px;right:15px;background:#6a1b9a;color:#fff;padding:12px 16px;border-radius:25px;text-decoration:none;font-weight:bold">📚 Makosa Yangu</a></html>
