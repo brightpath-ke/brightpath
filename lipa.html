@@ -1,0 +1,10 @@
+<meta name=viewport content="width=device-width">
+<h2>Lipa KES 300</h2>
+<p>Tuma M-Pesa kwa <b>0140839027</b></p>
+<input id=n placeholder=Jina><p>
+<input id=p placeholder="Namba yako"><p>
+<input id=m placeholder="M-Pesa code"><p>
+<button onclick=S()>Nimelipa, Tuma</button>
+<script>
+S=()=>{t='Mzazi amelipa%0AJina:'+n.value+'%0ANamba:'+p.value+'%0AM-Pesa:'+m.value;fetch('https://formsubmit.co/ajax/nabilkasina9269@gmail.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina:n.value,namba:p.value,mpesa:m.value})});open('https://wa.me/254140839027?text='+t)}
+</script>
