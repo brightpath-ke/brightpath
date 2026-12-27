@@ -159,5 +159,8 @@ location.href="mailto:nabilkasina9269@gmail.com?subject="+encodeURIComponent("Br
 }
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
 </script>
+<script>
+setInterval(()=>{m=document.body.innerText.match(/Swali\s*(\d+)\s*\/\s*40/);u=new Date(localStorage.bpu)>new Date();if(m&&+m[1]>5&&!u)location='fungua.html'},500)
+</script>
 </body>
 </html>
