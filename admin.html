@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrightPath Admin</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:30px">
+<h2>🎓 BrightPath Code Generator</h2>
+<p>Mzazi akilipa KES 300, bonyeza Generate, mtumie code.</p>
+<button onclick="gen()" style="font-size:20px;padding:15px 30px;background:green;color:white;border:0;border-radius:10px">Generate Code</button>
+<h1 id="code"></h1>
+<p id="exp"></p>
+<script>
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%10000}return String(h).padStart(4,'0')}
+function gen(){
+  let d=new Date(); d
