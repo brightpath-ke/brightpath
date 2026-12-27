@@ -1,14 +1,13 @@
 <meta name=viewport content="width=device-width">
-<h2>Wazazi Waliolipa</h2>
-<input id=n placeholder=Jina><p>
-<input id=p placeholder=0712345678><p>
-<button onclick=add()>Add Aliyelipa 300</button>
-<div id=l></div>
+<h2>Generate Code</h2>
+<input id=n placeholder="Jina"><p>
+<input id=p placeholder="Namba 07..."><p>
+<input id=d type=number value=30> siku<p>
+<button onclick=G()>Generate</button>
+<p id=o></p>
+<a id=w>Tuma WhatsApp</a><p>
+<a id=s>Tuma SMS</a>
 <script>
-P=JSON.parse(localStorage.bp||'[]')
-H=s=>{h=0;for(c of s)h=(h*31+c.charCodeAt())%1e4;return(''+h).padStart(4,0)}
-C=x=>{d=new Date(x.e);t=d.getFullYear()%100+(''+(d.getMonth()+1)).padStart(2,0)+(''+d.getDate()).padStart(2,0);return'BRIGHT-'+t+'-'+x.p.slice(-4)+'-'+H(t+x.p.slice(-4)+'BrightPath300')}
-add=()=>{d=new Date;d.setDate(d.getDate()+30);P.push({n:n.value,p:p.value,e:d});localStorage.bp=JSON.stringify(P);R()}
-R=()=>l.innerHTML=P.map(x=>`<p>${x.n} ${x.p}<br><b>${C(x)}</b> <a href=https://wa.me/254${x.p.slice(1)}?text=${C(x)}>WhatsApp</a>`).join('')
-R()
+H=t=>{h=0;for(c of t)h=(h*31+c.charCodeAt())%1e4;return(''+h).padStart(4,0)}
+G=()=>{x=new Date(Date.now()+d.value*864e5);t=(''+x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2);k='BRIGHT-'+t+'-'+p.value.slice(-4)+'-'+H(t+p.value.slice(-4)+'BrightPath300');o.textContent=k;m='Habari '+n.value+', code yako ya BrightPath (maswali 6-40) ni: '+k+' Ingiza na namba yako hapa: https://brightpath-ke.github.io/brightpath/fungua.html';w.href='https://wa.me/254'+p.value.slice(1)+'?text='+encodeURIComponent(m);s.href='sms:+254'+p.value.slice(1)+'?&body='+encodeURIComponent(m)}
 </script>
