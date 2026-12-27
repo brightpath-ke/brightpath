@@ -6,5 +6,5 @@
 <p id=r></p>
 <script>
 H=s=>{h=0;for(x of s)h=(h*31+x.charCodeAt())%1e4;return(''+h).padStart(4,0)}
-V=()=>{a=c.value.trim().split('-');t=a[1];ok=a[0]=='BRIGHT'&&a[2]==p.value.slice(-4)&&a[3]==H(t+a[2]+'BrightPath300');d=new Date(2000+ +t.slice(0,2),t.slice(2,4)-1,t.slice(4,6));r.textContent=ok&&d>new Date()?'Karibu, imefunguka':'Code si sahihi au imeisha'}
+V=()=>{a=c.value.trim().split('-');t=a[1];ok=a[0]=='BRIGHT'&&a[2]==p.value.slice(-4)&&a[3]==H(t+a[2]+'BrightPath300');d=new Date(2000+ +t.slice(0,2),t.slice(2,4)-1,t.slice(4,6));if(ok&&d>new Date()){localStorage.bpu=d;location='index.html'}else r.textContent='Code si sahihi au imeisha'}
 </script>
