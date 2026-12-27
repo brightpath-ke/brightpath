@@ -1,5 +1,5 @@
-const CACHE = 'brightpath-v1';
-const FILES = ['./', './index.html', './manifest.json', './icon.png'];
+const CACHE = 'brightpath-v2';
+const FILES = ['./', './index.html', './manifest.json', './IMG-20261227-WA0437.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
@@ -17,6 +17,6 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request))
+    caches.match(e.request).then(r => r || fetch(e.request))
   );
 });
