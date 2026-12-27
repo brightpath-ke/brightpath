@@ -1,13 +1,14 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BrightPath Admin</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:30px">
-<h2>🎓 BrightPath Code Generator</h2>
-<p>Mzazi akilipa KES 300, bonyeza Generate, mtumie code.</p>
-<button onclick="gen()" style="font-size:20px;padding:15px 30px;background:green;color:white;border:0;border-radius:10px">Generate Code</button>
-<h1 id="code"></h1>
-<p id="exp"></p>
+<meta name=viewport content="width=device-width">
+<h2>Wazazi Waliolipa</h2>
+<input id=n placeholder=Jina><p>
+<input id=p placeholder=0712345678><p>
+<button onclick=add()>Add Aliyelipa 300</button>
+<div id=l></div>
 <script>
-function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%10000}return String(h).padStart(4,'0')}
-function gen(){
-  let d=new Date(); d
+P=JSON.parse(localStorage.bp||'[]')
+H=s=>{h=0;for(c of s)h=(h*31+c.charCodeAt())%1e4;return(''+h).padStart(4,0)}
+C=x=>{d=new Date(x.e);t=d.getFullYear()%100+(''+(d.getMonth()+1)).padStart(2,0)+(''+d.getDate()).padStart(2,0);return'BRIGHT-'+t+'-'+x.p.slice(-4)+'-'+H(t+x.p.slice(-4)+'BrightPath300')}
+add=()=>{d=new Date;d.setDate(d.getDate()+30);P.push({n:n.value,p:p.value,e:d});localStorage.bp=JSON.stringify(P);R()}
+R=()=>l.innerHTML=P.map(x=>`<p>${x.n} ${x.p}<br><b>${C(x)}</b> <a href=https://wa.me/254${x.p.slice(1)}?text=${C(x)}>WhatsApp</a>`).join('')
+R()
+</script>
