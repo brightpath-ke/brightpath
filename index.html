@@ -186,5 +186,43 @@ var cre=[["Nani aliumba dunia?","Mungu"],["Yesu alizaliwa wapi?","Bethlehemu"],[
 for(var i=0;i<cre.length;i++){BANK2.CRE.push(mk2(cre[i][0],cre[i][1],"Hakuna","Sijui",i));BANK2.CRE.push(mk2("Kumbuka: "+cre[i][0],cre[i][1],"Mtu","Mnyama",i+1));}
 for(var s in BANK2)BANK2[s]=BANK2[s].slice(0,50);
 try{var s5=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(s5&&new Date(s5.expiry+"T23:59:59")>=new Date())showUnlocked2(s5.expiry);}catch(e){}
+</script><script>
+var curGrade=1;
+function mk3(q,c,w1,w2,i){var o=[w1,w2];o.splice(i%3,0,c);return[q,o,i%3];}
+var OPP=[["big","small"],["hot","cold"],["fast","slow"],["happy","sad"],["up","down"],["day","night"],["open","close"],["good","bad"],["tall","short"],["old","new"],["hard","soft"],["wet","dry"],["clean","dirty"],["rich","poor"],["early","late"],["strong","weak"],["loud","quiet"],["full","empty"],["near","far"],["begin","end"],["love","hate"],["win","lose"],["buy","sell"],["ask","answer"],["come","go"]];
+var PLU=[["cat","cats"],["dog","dogs"],["book","books"],["child","children"],["man","men"],["woman","women"],["tooth","teeth"],["foot","feet"],["box","boxes"],["bus","buses"],["baby","babies"],["city","cities"],["leaf","leaves"],["knife","knives"],["tomato","tomatoes"],["class","classes"],["watch","watches"],["fish","fish"],["sheep","sheep"],["mouse","mice"],["goose","geese"],["person","people"],["story","stories"],["key","keys"],["day","days"]];
+var KW2=[["Mama","Mother"],["Baba","Father"],["Maji","Water"],["Shule","School"],["Kitabu","Book"],["Nyumba","House"],["Mbwa","Dog"],["Paka","Cat"],["Jua","Sun"],["Mwezi","Moon"],["Mti","Tree"],["Tunda","Fruit"],["Chakula","Food"],["Maziwa","Milk"],["Mkate","Bread"],["Gari","Car"],["Ndege","Bird"],["Samaki","Fish"],["Kuku","Chicken"],["Mbuzi","Goat"],["Mtoto","Child"],["Mwalimu","Teacher"],["Rafiki","Friend"],["Asante","Thank you"],["Kwaheri","Goodbye"]];
+var SCI=[["Tunakunywa","Maji"],["Mti hutupa","Kivuli"],["Samaki huishi","Majini"],["Ndege huruka kwa","Mabawa"],["Jua hutoka","Mashariki"],["Mvua hutoka","Mawinguni"],["Ngombe hutupa","Maziwa"],["Kuku hutaga","Mayai"],["Nyuki hutengeneza","Asali"],["Mmea unahitaji","Maji"],["Binadamu hupumua","Hewa"],["Moyo husukuma","Damu"],["Mifupa hutusaidia","Kusimama"],["Jino hutusaidia","Kutafuna"],["Sikio hutusaidia","Kusikia"],["Jicho hutusaidia","Kuona"],["Barafu ni maji","Yaliyoganda"],["Mvuke ni maji","Ya moto"],["Dunia inazunguka","Jua"],["Mwezi huangaza","Usiku"],["Nyota huonekana","Usiku"],["Sumaku huvuta","Chuma"],["Umeme hutoka kwa","Betri"],["Mmea hutengeneza chakula kwa","Jua"],["Wanyama hula","Mimea"],["Chura huanza kama","Kiluwiluwi"],["Kipepeo huanza kama","Funza"],["Mbegu huota ikipata","Maji"],["Udongo mzuri kwa mimea ni","Mboji"],["Takataka huwekwa","Pipani"]];
+var CRE2=[["Nani aliumba dunia?","Mungu"],["Yesu alizaliwa wapi?","Bethlehemu"],["Kitabu cha Mungu ni?","Biblia"],["Mama wa Yesu ni?","Maria"],["Baba wa Yesu duniani ni?","Yosefu"],["Yesu alikuwa na wanafunzi wangapi?","12"],["Nani alijenga safina?","Nuhu"],["Musa aliongoza watu wa?","Israeli"],["Daudi alimuua nani?","Goliathi"],["Tunamshukuru nani?","Mungu"],["Tunapaswa kupenda?","Wote"],["Siku ya ibada ni?","Jumapili"],["Yesu alifufuka siku ya?","Tatu"],["Malaika ni watumishi wa?","Mungu"],["Adam na Hawa waliishi?","Edeni"],["Yona alimezwa na?","Samaki"],["Danieli alitupwa kwa?","Simba"],["Samsoni alikuwa na?","Nguvu"],["Tukiomba tunazungumza na?","Mungu"],["Yesu aliponya?","Wagonjwa"],["Tunapaswa kusema?","Ukweli"],["Mungu anatupenda?","Sana"],["Amina maana yake?","Na iwe hivyo"],["Amri za Mungu ni ngapi?","10"],["Yesu alibatizwa na?","Yohana"]];
+function genBank(g){
+var B={"English":[],"Kiswahili":[],"Maths":[],"Science":[],"CRE":[]};
+for(var i=0;i<25;i++){var p=OPP[(i+g)%25];B.English.push(mk3("Opposite of "+p[0]+" is?",p[1],"big","hot",i));var q=PLU[(i+g)%25];B.English.push(mk3("Plural of "+q[0]+" is?",q[1],q[0]+"s",q[0]+"es",i+1));}
+for(var i=0;i<25;i++){var k=KW2[(i+g)%25];B.Kiswahili.push(mk3(k[0]+" kwa Kiingereza ni?",k[1],"Water","Book",i));B.Kiswahili.push(mk3(k[1]+" kwa Kiswahili ni?",k[0],"Maji","Kitabu",i+1));}
+for(var i=0;i<50;i++){var a=(i*3+g*2)%(g*12)+2,b=(i*2+g)%(g*8)+1;
+if(i%5===0)B.Maths.push(mk3(a+" + "+b+" = ?",String(a+b),String(a+b+2),String(a+b-1),i));
+else if(i%5===1)B.Maths.push(mk3((a+b)+" - "+b+" = ?",String(a),String(a+2),String(a-1),i));
+else if(i%5===2){var x=i%9+2,y=(i+g)%9+2;B.Maths.push(mk3(x+" x "+y+" = ?",String(x*y),String(x*y+x),String(x*y-2),i));}
+else if(i%5===3){var x=i%9+2,y=(i+g)%8+2;B.Maths.push(mk3((x*y)+" / "+y+" = ?",String(x),String(x+1),String(x-1),i));}
+else B.Maths.push(mk3("Number after "+(a*g)+" is?",String(a*g+1),String(a*g+2),String(a*g-1),i));}
+for(var i=0;i<25;i++){var s=SCI[(i+g)%30];B.Science.push(mk3(s[0]+" nini?",s[1],"Mawe","Chuma",i));var s2=SCI[(i+g+7)%30];B.Science.push(mk3("Jibu sahihi: "+s2[0]+"...",s2[1],"Moto","Mchanga",i+1));}
+for(var i=0;i<25;i++){var c=CRE2[(i+g)%25];B.CRE.push(mk3(c[0],c[1],"Hakuna","Sijui",i));var c2=CRE2[(i+g+5)%25];B.CRE.push(mk3("Kumbuka: "+c2[0],c2[1],"Mtu","Mnyama",i+1));}
+return B;
+}
+function showUnlocked2(expiry){
+document.getElementById("paywall").style.display="none";
+document.getElementById("lockedContent").style.display="block";
+document.getElementById("expiryMsg").textContent="✅ Masomo yamefunguka mpaka "+expiry;
+var h="<h3>Chagua Grade</h3>";
+for(var g=1;g<=9;g++){h+="<button onclick=chooseGrade("+g+") style='display:block;width:100%;margin:8px 0;padding:14px;font-size:18px'>Grade "+g+"</button>";}
+document.getElementById("adminOut").innerHTML=h;
+}
+function chooseGrade(g){
+curGrade=g;BANK2=genBank(g);
+var h="<h3>Grade "+g+" - Chagua Somo</h3>";
+for(var s in BANK2){h+="<button onclick=startQuiz2(this.textContent) style='display:block;width:100%;margin:8px 0;padding:14px;font-size:18px'>"+s+"</button>";}
+h+="<button onclick=showUnlocked2(document.getElementById('expiryMsg').textContent.slice(-10)) style='padding:12px;font-size:16px'>⬅ Badili Grade</button>";
+document.getElementById("adminOut").innerHTML=h;
+}
+try{var s7=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(s7&&new Date(s7.expiry+"T23:59:59")>=new Date())showUnlocked2(s7.expiry);}catch(e){}
 </script></body>
 </html>
