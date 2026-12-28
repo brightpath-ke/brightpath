@@ -262,5 +262,20 @@ try{var s=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(s)showUnlocke
 window.scrollTo(0,0);
 };
 document.body.appendChild(bb);
+</script><script>
+var SCI_EN=[["We drink","Water"],["A tree gives us","Shade"],["Fish live in","Water"],["Birds fly using","Wings"],["The sun rises in the","East"],["Rain comes from","Clouds"],["A cow gives us","Milk"],["A hen lays","Eggs"],["Bees make","Honey"],["A plant needs","Water"],["Humans breathe","Air"],["The heart pumps","Blood"],["Bones help us to","Stand"],["Teeth help us to","Chew"],["Ears help us to","Hear"],["Eyes help us to","See"],["Ice is frozen","Water"],["Steam is hot","Water"],["The earth goes around the","Sun"],["The moon shines at","Night"],["Stars are seen at","Night"],["A magnet attracts","Iron"],["Electricity comes from a","Battery"],["A plant makes food using","Sunlight"],["Animals eat","Plants"],["A frog starts as a","Tadpole"],["A butterfly starts as a","Caterpillar"],["A seed grows when it gets","Water"],["Good soil for plants is","Manure"],["Rubbish is put in a","Bin"]];
+var SCIU_EN=[["Water boils at degrees","100"],["The gas we breathe in is","Oxygen"],["The gas we breathe out is","Carbon dioxide"],["The largest planet is","Jupiter"],["The red planet is","Mars"],["Instrument for measuring temperature is","Thermometer"],["Force that pulls things down is","Gravity"],["The heart has how many chambers","Four"],["Red blood cells carry","Oxygen"],["Organ that digests food is","Stomach"],["Bones in an adult body are","206"],["Water in the body is about","70 percent"],["Electricity is measured in","Volts"],["Speed of light is","300,000 km per second"],["Sound cannot travel in a","Vacuum"],["Acid turns litmus","Red"],["Alkali turns litmus","Blue"],["Plants make food by","Photosynthesis"],["The unit of life is the","Cell"],["DNA carries","Genetic information"],["Viruses cause","Flu"],["Some bacteria cause","Cholera"],["Vaccines protect against","Diseases"],["Nitrogen fertiliser helps","Leaves"],["Clay soil holds","Water"]];
+var CRE_EN=[["Who created the world?","God"],["Where was Jesus born?","Bethlehem"],["The book of God is the?","Bible"],["The mother of Jesus is?","Mary"],["Jesus earthly father is?","Joseph"],["How many disciples did Jesus have?","12"],["Who built the ark?","Noah"],["Moses led the people of?","Israel"],["David killed who?","Goliath"],["We thank who?","God"],["We should love?","Everyone"],["The day of worship is?","Sunday"],["Jesus rose on day?","Three"],["Angels are servants of?","God"],["Adam and Eve lived in?","Eden"],["Jonah was swallowed by a?","Fish"],["Daniel was thrown to?","Lions"],["Samson had great?","Strength"],["When we pray we talk to?","God"],["Jesus healed the?","Sick"],["We should speak the?","Truth"],["God loves us?","Very much"],["Amen means?","Let it be so"],["How many commandments are there?","10"],["Jesus was baptised by?","John"]];
+var oldGenBank=genBank;
+genBank=function(g){
+var B=oldGenBank(g);
+B.Science=[];B.CRE=[];
+for(var i=0;i<50;i++){
+if(g<=3){var s=SCI_EN[(i+g)%30];B.Science.push(mk3(s[0]+" what?",s[1],"Stones","Iron",i));}
+else{var s=SCIU_EN[i%25];B.Science.push(mk3(s[0]+"?",s[1],"None","I don't know",i));}
+var c=CRE_EN[(i+g)%25];B.CRE.push(mk3(c[0],c[1],"None","I don't know",i));
+}
+return B;
+};
 </script></body>
 </html>
