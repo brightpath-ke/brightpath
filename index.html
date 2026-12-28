@@ -98,5 +98,38 @@ var saved=JSON.parse(localStorage.getItem("bp_unlock")||"null");
 if(saved&&saved.expiry&&new Date(saved.expiry+"T23:59:59")>=new Date()){showUnlocked(saved.expiry);}
 }catch(e){}
 </script>
-</body>
+<script>
+var SECRET2="BrightPath300Secret2026";
+function norm2(p){var d=String(p).replace(/\D/g,"");if(d.indexOf("254")===0)d="0"+d.slice(3);return d;}
+function hash2(s){var h=7;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h.toString(36).toUpperCase();}
+function makeCode2(phone,expiry){var d=expiry.replace(/-/g,"");return "BP-"+d+"-"+hash2(norm2(phone)+d+SECRET2);}
+function showUnlocked2(expiry){
+document.getElementById("paywall").style.display="none";
+document.getElementById("lockedContent").style.display="block";
+document.getElementById("expiryMsg").textContent="Masomo yamefunguliwa mpaka "+expiry;
+document.getElementById("subjects").innerHTML="<h3>Grade 1 Masomo</h3><p><b>English:</b> A B C D E, cat, dog, sun</p><p><b>Kiswahili:</b> a e i o u, mama, baba, shule</p><p><b>Maths:</b> 1 2 3 4 5, 2+3=5</p><p><b>Environmental:</b> Maji, mimea, wanyama</p><p><b>CRE:</b> Mungu anatupenda</p>";
+}
+function unlock(){
+var phone=document.getElementById("unlockPhone").value;
+var code=document.getElementById("unlockCode").value.trim().toUpperCase();
+var m=code.match(/^BP-(\d{4})(\d{2})(\d{2})-(.+)$/);
+var msg=document.getElementById("unlockMsg");
+if(!m){msg.textContent="Code si sahihi. Hakikisha inaanza BP-";return;}
+var expiry=m[1]+"-"+m[2]+"-"+m[3];
+if(code!==makeCode2(phone,expiry)){msg.textContent="Code hailingani na namba hii.";return;}
+if(new Date(expiry+"T23:59:59")<new Date()){msg.textContent="Code imeisha muda.";return;}
+localStorage.setItem("bp_unlock",JSON.stringify({phone:phone,expiry:expiry}));
+showUnlocked2(expiry);
+}
+function adminGen(){
+var pin=prompt("Weka PIN ya mwalimu");
+if(pin!=="300600"){alert("PIN si sahihi");return;}
+var phone=prompt("Weka namba ya mzazi");
+if(!phone)return;
+var d=new Date();d.setDate(d.getDate()+30);
+var exp=d.toISOString().slice(0,10);
+prompt("Code ya mzazi, i-copy:",makeCode2(phone,exp));
+}
+try{var s=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(s&&new Date(s.expiry+"T23:59:59")>=new Date())showUnlocked2(s.expiry);}catch(e){}
+</script></body>
 </html>
