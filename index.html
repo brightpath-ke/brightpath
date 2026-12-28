@@ -295,4 +295,39 @@ else if(i%5===3)B.English.push(mk3(n+" is taller than "+n2+", but "+NAMES[(i+2)%
 else B.English.push(mk3("If "+n+" had studied harder, she ___ passed the examination easily.","would have","will","would has",i));
 // KISWAHILI - methali na nahau kwa maana
 if(g<=3){var k=KW2[(i+g)%25];B.Kiswahili.push(mk3("Mwalimu alisema: Tafsiri neno '"+k[0]+"' kwa Kiingereza. Jibu sahihi ni lip</body>
+}
+return B;
+};
+</script>
+<script>
+function mk4(q,c,w1,w2,w3,i){var o=[w1,w2,w3];o.splice(i%4,0,c);return[q,o,i%4];}
+genBank=function(g){
+var B={"English":[],"Kiswahili":[],"Maths":[],"Science":[],"CRE":[]};
+for(var i=0;i<50;i++){
+var n=NAMES[i%12],n2=NAMES[(i+5)%12];
+var p1=(i%5+2)*10*g,p2=(i%4+1)*10*g,qty=i%4+2;
+if(i%4===0)B.Maths.push(mk4("Study the price list. Milk = Ksh "+p1+", Bread = Ksh "+p2+", Sugar = Ksh "+(p1+p2)+". "+n+" buys 2 loaves of bread and 1 packet of milk. She pays with Ksh "+(p1+2*p2+50)+". How much change does she get?","Ksh 50","Ksh "+(p1+2*p2),"Ksh 100","Ksh "+p2,i));
+else if(i%4===1)B.Maths.push(mk4("A bus left Eldoret at 8:00 a.m. and reached Nakuru after "+qty+" hours. At what time did it arrive?",(8+qty)+":00 a.m.",(8+qty)+":00 p.m.","7:00 a.m.",(9+qty)+":00 a.m.",i));
+else if(i%4===2)B.Maths.push(mk4(n+" arranged "+(qty*6*g)+" chairs in rows. Later, "+g+" chairs were removed. How many chairs remained?",String(qty*6*g-g),String(qty*6*g),String(qty*3*g),String(qty*6*g+g),i));
+else B.Maths.push(mk4("Boys in a class are "+(10+g)+", girls are "+(14+g)+". How many learners are there altogether?",String(24+2*g),String(24+g),"4",String(20+2*g),i));
+if(i%4===0)B.English.push(mk4("Read: 'Although it was raining heavily, "+n+" carried an umbrella and walked to school. She arrived dry but her shoes were muddy.' Why were her shoes muddy?","The ground was wet and muddy","The umbrella was leaking","She fell in the rain","She walked without shoes",i));
+else if(i%4===1)B.English.push(mk4("Choose the correct word: The teacher asked us to ___ our books before the lesson began.","take out","take off","take in","take over",i));
+else if(i%4===2)B.English.push(mk4("Which sentence is correctly punctuated?","\"Where are you going?\" asked "+n+".","\"Where are you going\"? asked "+n+".","Where are you going? \"asked "+n+".","\"Where are you going? asked "+n+".",i));
+else B.English.push(mk4("Read: '"+n2+" was reluctant to speak in front of the class.' Reluctant means:","Unwilling","Excited","Prepared","Happy",i));
+if(i%4===0)B.Kiswahili.push(mk4("Soma: 'Ingawa mvua ilinyesha sana, "+n+" alibeba mwavuli akaenda shuleni. Alifika akiwa mkavu lakini viatu vyake vilikuwa na matope.' Kwa nini viatu vilikuwa na matope?","Ardhi ilikuwa na maji na matope","Mwavuli ulikuwa unavuja","Alianguka mvuni","Alitembea bila viatu",i));
+else if(i%4===1)B.Kiswahili.push(mk4("Mwalimu alimwambia "+n+" asifanye kazi kwa pupa. Methali inayofaa zaidi ni ipi?","Haraka haraka haina baraka","Umoja ni nguvu","Elimu ni ufunguo","Wakati ni mali",i));
+else if(i%4===2)B.Kiswahili.push(mk4("Chagua sentensi iliyo sahihi kisarufi:","Watoto wanasoma vitabu darasani.","Watoto anasoma vitabu darasani.","Mtoto wanasoma vitabu darasani.","Watoto anasoma kitabu darasani wote.",i));
+else B.Kiswahili.push(mk4("Katika sentensi '"+n+" alipiga moyo konde na kuendelea na masomo', nahau ina maana:","Kujikaza na kuvumilia","Kupiga mtu","Kuwa na hasira","Kukimbia haraka",i));
+if(i%4===0)B.Science.push(mk4("Plant A was put in sunlight with water. Plant B was put in a dark cupboard with water. After one week A grew well, B turned yellow. This shows plants need:","Sunlight to make food","Darkness to grow","Only water","A cupboard",i));
+else if(i%4===1)B.Science.push(mk4("Ice is at 0 degrees, water at 25 degrees, steam at 100 degrees. What happens when water is heated to 100 degrees?","It changes to steam","It freezes","It becomes ice","It disappears forever",i));
+else if(i%4===2)B.Science.push(mk4(n+" saw mosquitoes breeding in stagnant water near home. The best control method is to:","Drain the stagnant water","Add more water","Cover it with leaves","Ignore them",i));
+else B.Science.push(mk4("Which is the correct food chain?","Grass, Grasshopper, Frog, Snake","Frog, Grass, Snake, Grasshopper","Snake, Frog, Grass, Grasshopper","Grasshopper, Grass, Frog, Snake",i));
+if(i%3===0)B.CRE.push(mk4(n+" saw "+n2+" being bullied. Which Christian value should "+n+" show?","Courage and love by helping and reporting","Keep quiet and walk away","Join the bullies","Laugh at "+n2,i));
+else if(i%3===1)B.CRE.push(mk4(n+" shared materials with a learner who had none. This shows:","Generosity","Pride","Selfishness","Jealousy",i));
+else{var cr=CRE_EN[(i+g)%25];B.CRE.push(mk4("In CRE assessment, "+n+" was asked: "+cr[0]+" The correct answer is:",cr[1],"None","I don't know","Maybe",i));}
+}
+return B;
+};
+</script>
+</body>
 </html>
