@@ -131,5 +131,44 @@ var exp=d.toISOString().slice(0,10);
 prompt("Code ya mzazi, i-copy:",makeCode2(phone,exp));
 }
 try{var s=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(s&&new Date(s.expiry+"T23:59:59")>=new Date())showUnlocked2(s.expiry);}catch(e){}
+</script><script>
+var BANK2={
+"English":[["Which letter comes after B?",["A","C","D"],1],["Cat starts with letter?",["C","B","S"],0],["Which is a fruit?",["Dog","Apple","Chair"],1],["Opposite of big is?",["Tall","Small","Fast"],1],["How many letters in SUN?",["2","4","3"],2]],
+"Kiswahili":[["Herufi baada ya a ni?",["e","o","u"],0],["Mama huanza na herufi?",["B","M","S"],1],["Neno la shule ni?",["School","Home","Water"],0],["Rangi ya jani ni?",["Nyekundu","Kijani","Bluu"],1],["Mtoto wa kuku ni?",["Kifaranga","Ndama","Mwana"],0]],
+"Maths":[["2 + 3 = ?",["4","5","6"],1],["5 - 2 = ?",["3","2","4"],0],["Number after 7 is?",["6","9","8"],2],["3 + 3 = ?",["6","5","7"],0],["Which is bigger?",["4","9","2"],1]],
+"Environmental":[["Tunakunywa nini?",["Maji","Mchanga","Mafuta"],0],["Mti hutupa nini?",["Mvua","Kivuli","Moto"],1],["Mnyama wa nyumbani ni?",["Simba","Mbwa","Tembo"],1],["Jua hutoka upande gani?",["Mashariki","Magharibi","Kaskazini"],0],["Tunapanda nini shambani?",["Mawe","Mahindi","Chuma"],1]],
+"CRE":[["Nani aliumba dunia?",["Mungu","Mtu","Malaika"],0],["Yesu alizaliwa wapi?",["Nazareti","Bethlehemu","Yerusalemu"],1],["Tunapaswa kuwapenda?",["Marafiki tu","Wote","Hakuna"],1],["Kitabu cha Mungu ni?",["Biblia","Hadithi","Kamusi"],0],["Tunasema nini tukipewa kitu?",["Asante","Kwaheri","Pole"],0]]
+};
+var curSub="",curQ=0,curScore=0;
+function showUnlocked2(expiry){
+document.getElementById("paywall").style.display="none";
+document.getElementById("lockedContent").style.display="block";
+document.getElementById("expiryMsg").textContent="✅ Masomo yamefunguka mpaka "+expiry;
+var h="<h3>Chagua Somo</h3>";
+for(var s in BANK2){h+="<button onclick=startQuiz2(this.textContent) style='display:block;width:100%;margin:8px 0;padding:14px;font-size:18px'>"+s+"</button>";}
+document.getElementById("adminOut").innerHTML=h;
+}
+function startQuiz2(s){curSub=s;curQ=0;curScore=0;renderQ2();}
+function renderQ2(){
+var qs=BANK2[curSub];
+if(curQ>=qs.length){
+document.getElementById("adminOut").innerHTML="<h3>"+curSub+" imeisha 🎉</h3><p style='font-size:20px'>Alama: "+curScore+" / "+qs.length+"</p><button onclick=showUnlocked2(document.getElementById('expiryMsg').textContent.slice(-10)) style='padding:14px;font-size:18px'>Rudi kwa Masomo</button>";
+return;
+}
+var q=qs[curQ];
+var h="<h3>"+curSub+" - Swali "+(curQ+1)+" / "+qs.length+"</h3><p style='font-size:20px'>"+q[0]+"</p>";
+for(var i=0;i<q[1].length;i++){h+="<button onclick=answer2("+i+") style='display:block;width:100%;margin:8px 0;padding:14px;font-size:18px'>"+q[1][i]+"</button>";}
+h+="<p id=feed2 style='font-size:18px'></p>";
+document.getElementById("adminOut").innerHTML=h;
+}
+function answer2(i){
+var q=BANK2[curSub][curQ];
+var f=document.getElementById("feed2");
+if(i===q[2]){curScore++;f.textContent="✅ Sahihi! Hongera!";}
+else{f.textContent="❌ Si sahihi. Jibu ni: "+q[1][q[2]];}
+curQ++;
+setTimeout(renderQ2,1500);
+}
+try{var s3=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(s3&&new Date(s3.expiry+"T23:59:59")>=new Date())showUnlocked2(s3.expiry);}catch(e){}
 </script></body>
 </html>
