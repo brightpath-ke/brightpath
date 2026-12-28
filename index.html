@@ -329,5 +329,68 @@ else{var cr=CRE_EN[(i+g)%25];B.CRE.push(mk4("In CRE assessment, "+n+" was asked:
 return B;
 };
 </script>
-</body>
+<script>
+var qIdx=0,qScore=0,qList=[],qSubj="";
+function startQuiz2(s){
+qSubj=s;qList=BANK2[s];qIdx=0;qScore=0;showQ();
+}
+function showQ(){
+var q=qList[qIdx];
+var h="<h3>"+qSubj+" - Swali "+(qIdx+1)+" / "+qList.length+"</h3>";
+h+="<p style='font-size:18px;line-height:1.5'>"+q[0]+"</p>";
+for(var i=0;i<q[1].length;i++){
+h+="<button onclick=ansQ("+i+") style='display:block;width:100%;margin:8px 0;padding:14px;font-size:17px;text-align:left'>"+String.fromCharCode(65+i)+". "+q[1][i]+"</button>";
+}
+document.getElementById("adminOut").innerHTML=h;
+window.scrollTo(0,0);
+}
+function ansQ(i){
+var q=qList[qIdx];var ok=i===q[2];if(ok)qScore++;
+var h="<h3>"+(ok?"✅ Sahihi!":"❌ Sio sahihi")+"</h3>";
+h+="<p style='font-size:17px;line-height:1.5'><b>Jibu sahihi:</b> "+String.fromCharCode(65+q[2])+". "+q[1][q[2]]+"</p>";
+h+="<p style='font-size:17px;line-height:1.5;background:#fff8e1;padding:12px;border-radius:8px'><b>💡 Maelezo:</b> "+(q[3]||"Fikiria hatua kwa hatua kabla ya kuchagua.")+"</p>";
+h+="<p>Alama: "+qScore+" / "+(qIdx+1)+"</p>";
+if(qIdx+1<qList.length)h+="<button onclick='qIdx++;showQ()' style='width:100%;padding:14px;font-size:18px'>Swali Linalofuata ➡</button>";
+else h+="<h3>🎉 Umemaliza! Alama: "+qScore+" / "+qList.length+"</h3><button onclick=chooseGrade(curGrade) style='width:100%;padding:14px;font-size:18px'>Chagua Somo Lingine</button>";
+document.getElementById("adminOut").innerHTML=h;
+window.scrollTo(0,0);
+}
+function mkE(q,c,w1,w2,w3,exp,i){var o=[w1,w2,w3];o.splice(i%4,0,c);return[q,o,i%4,exp];}
+genBank=function(g){
+var B={"English":[],"Kiswahili":[],"Maths":[],"Science":[],"CRE":[]};
+for(var i=0;i<50;i++){
+var n=NAMES[i%12],n2=NAMES[(i+5)%12],a=(i%6+3)*g,b=(i%4+2)*g;
+// MATHS: multi-step traps
+if(i%5===0)B.Maths.push(mkE("A shop sells a pen at Ksh "+(a*10)+". "+n+" buys 3 pens and a book at Ksh "+(b*20)+". She had Ksh "+(3*a*10+b*20+100)+". A friend says her change is Ksh 100. Is the friend correct, and why?","Yes, because total cost leaves exactly Ksh 100","No, change is Ksh "+(a*10),"No, she has no change","Yes, because she bought 3 pens", "Hesabu: pens 3 x "+(a*10)+" = "+(3*a*10)+", ongeza book "+(b*20)+", jumla "+(3*a*10+b*20)+". Toa kwa pesa aliyokuwa nayo, unabaki 100.",i));
+else if(i%5===1)B.Maths.push(mkE(n+" scored "+(50+g)+" , "+(60+g)+" and "+(70+g)+" marks in three tests. "+n2+" scored "+(60+g)+" in each test. Who has the higher average, or are they equal?","They are equal"," "+n+" is higher"," "+n2+" is higher","Cannot be known","Average ya "+n+" ni ( "+(50+g)+"+"+(60+g)+"+"+(70+g)+" ) / 3 = "+(60+g)+", sawa na "+n2+". Mtego ni kuangalia test moja tu.",i));
+else if(i%5===2)B.Maths.push(mkE("A rectangle garden is "+(a+4)+" m long and "+b+" m wide. "+n+" walks around it twice. How far does she walk in total?",String(2*(2*((a+4)+b)))+" m",String(2*((a+4)+b))+" m",String((a+4)*b)+" m",String((a+4)+b)+" m","Perimeter ni 2 x (urefu + upana). Lakini amezunguka mara mbili, kwa hivyo zidisha tena kwa 2. Area ni mtego.",i));
+else if(i%5===3)B.Maths.push(mkE("Which of the following is NOT equal to "+(a*4)+"?",String(a*4+4),String(a+" x 4"),String(a*2+" + "+a*2),String(a*8+" / 2"),"Maswali ya NOT: tafuta ile moja tofauti. Nyingine zote ni "+(a*4)+".",i));
+else B.Maths.push(mkE("A tank had "+(a*100)+" litres of water. In the morning "+(b*10)+" litres were used, then "+(b*5)+" litres were added, then "+(b*10)+" litres were used again. How many litres remained?",String(a*100-b*15),String(a*100-b*25),String(a*100),String(a*100+b*15),"Fuata hatua kwa mpangilio: toa, ongeza, toa. Usijumlishe zote pamoja.",i));
+// ENGLISH: inference traps
+if(i%5===0)B.English.push(mkE("Read carefully: '"+n+" smiled when she saw the results, although her marks had dropped. She knew she had tried her best and her teacher had praised her effort.' Why did "+n+" smile?","She was proud of her effort","Her marks had improved","She did not see the results","Her teacher gave her a prize","Neno although linabadilisha maana. Alitabasamu kwa juhudi, sio kwa marks.",i));
+else if(i%5===1)B.English.push(mkE("Choose the sentence with the SAME meaning: '"+n2+" was too tired to finish the work.'"," "+n2+" was so tired that he could not finish the work."," "+n2+" finished the work because he was tired."," "+n2+" was tired but finished quickly."," "+n2+" was not tired at all.","Too...to ina maana ya kushindwa kufanya jambo.",i));
+else if(i%5===2)B.English.push(mkE("Which word is the odd one out? Generous, Kind, Selfish, Helpful","Selfish","Generous","Kind","Helpful","Tatu ni tabia nzuri, moja ni mbaya. Hiyo ndiyo odd one out.",i));
+else if(i%5===3)B.English.push(mkE(" '"+n+" neither came to school nor sent a message.' This means "+n+":","Did not come and did not send a message","Came but did not send a message","Sent a message but did not come","Came and sent a message","Neither...nor inakanusha yote mawili.",i));
+else B.English.push(mkE("Choose the best ending: 'Hardly had the bell rung ___ the learners rushed out.'","when","than","then","that","Hardly...when ni muundo sahihi, sio hardly...than.",i));
+// KISWAHILI: ufahamu wenye mtego
+if(i%5===0)B.Kiswahili.push(mkE("Soma: 'Ingawa "+n+" alipata alama za chini, alitabasamu kwa sababu alijua amejitahidi na mwalimu amemsifu.' Kwa nini alitabasamu?","Alifurahia juhudi zake","Alama zake zilipanda","Hakuona matokeo","Alipewa zawadi","Neno ingawa linaonyesha kinyume cha matarajio. Sababu iko baada ya kwa sababu.",i));
+else if(i%5===1)B.Kiswahili.push(mkE("Ni neno lipi lililo tofauti na mengine? Mkarimu, Mwema, Mchoyo, Msaada","Mchoyo","Mkarimu","Mwema","Msaada","Matatu ni sifa nzuri, mchoyo ni sifa mbaya.",i));
+else if(i%5===2)B.Kiswahili.push(mkE("Sentensi '"+n2+" hakufika shuleni wala hakutuma ujumbe' ina maana:","Hakufika na hakutuma ujumbe","Alifika lakini hakutuma ujumbe","Alituma ujumbe lakini hakufika","Alifika na akatuma ujumbe","Wala inakanusha jambo la pili pia.",i));
+else if(i%5===3){var m=METH2[i%10];B.Kiswahili.push(mkE("Methali '"+m[0]+"' inafaa zaidi katika hali gani?",m[1],"Mtu anayekula sana","Mtu anayesafiri mbali","Mtu anayelala mapema","Mtu anayeimba","Methali huchaguliwa kwa maana yake, sio kwa maneno yake ya juu juu.",i));}
+else B.Kiswahili.push(mkE("Chagua wingi sahihi wa sentensi: 'Mtoto huyu anasoma kitabu kile.'","Watoto hawa wanasoma vitabu vile.","Watoto huyu anasoma vitabu kile.","Mtoto hawa wanasoma kitabu vile.","Watoto hawa anasoma vitabu vile.","Kila neno lazima libadilike: mtoto-watoto, huyu-hawa, anasoma-wanasoma, kitabu-vitabu, kile-vile.",i));
+// SCIENCE: variables and traps
+if(i%5===0)B.Science.push(mkE("Learners tested which material keeps water hot longest. They used same amount of hot water, same cups, but different covers. Why did they keep amount of water the same?","To make the test fair","To save water","To make water hotter","To finish quickly","Katika experiment, badilisha kitu kimoja tu. Vingine vibaki sawa ndio matokeo yaaminike.",i));
+else if(i%5===1)B.Science.push(mkE("A metal spoon and a wooden spoon are left in hot soup. After one minute the metal spoon feels hotter. This is because metal:","Conducts heat faster than wood","Is heavier than wood","Absorbs soup","Is shinier than wood","Chuma ni conductor mzuri wa joto, mti ni insulator.",i));
+else if(i%5===2)B.Science.push(mkE("Which of the following will NOT help to prevent cholera?","Drinking untreated river water","Washing hands with soap","Boiling drinking water","Using a clean latrine","Swali la NOT: tatu zinazuia, moja inasababisha ugonjwa.",i));
+else if(i%5===3)B.Science.push(mkE(n+" planted seeds in wet cotton wool in a dark box. They germinated but seedlings were pale and weak. What can we conclude?","Seeds can germinate without light, but seedlings need light to grow healthy","Seeds cannot germinate in darkness","Cotton wool is bad for seeds","Light is not needed at all","Angalia matokeo yote mawili: ziliota, lakini zilikuwa dhaifu.",i));
+else B.Science.push(mkE("If a farmer kills all the bees because they sting, what is the most likely long-term effect on his mango trees?","Fewer mangoes because pollination reduces","More mangoes because bees eat them","Trees grow faster","No effect at all","Nyuki huchavusha maua. Bila uchavushaji, matunda hupungua.",i));
+// CRE: values with trap
+if(i%4===0)B.CRE.push(mkE(n+" returned extra change to a shopkeeper who had made a mistake, although nobody saw it. Which value did she show MOST?","Honesty","Generosity","Patience","Courage","Hakurudisha kwa sababu ana pesa nyingi, alirudisha kwa sababu ni mwaminifu hata bila kuonekana.",i));
+else if(i%4===1)B.CRE.push(mkE("Which action does NOT show love for neighbours?","Ignoring a sick neighbour","Visiting the sick","Sharing food","Forgiving others","Swali la NOT: tatu zinaonyesha upendo, moja haionyeshi.",i));
+else if(i%4===2)B.CRE.push(mkE(n2+" forgave a friend who broke his ruler, instead of fighting. This follows the teaching of Jesus to:","Forgive others","Take revenge","Keep grudges","Avoid friends","Yesu alifundisha kusamehe, sio kulipiza kisasi.",i));
+else{var cr=CRE_EN[(i+g)%25];B.CRE.push(mkE("Read the question carefully before answering: "+cr[0]+" Which is the correct answer?",cr[1],"None of the above","I don't know","All of the above","Soma swali lote, usikimbilie kuchagua none au all of the above.",i));}
+}
+return B;
+};
+</script></body>
 </html>
