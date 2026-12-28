@@ -12,6 +12,7 @@ main{max-width:560px;margin:auto;padding:20px}
 label{font-weight:bold;display:block;margin-top:14px}
 input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
 .opt{background:#eef3fb;color:#111;text-align:left}
+.price{font-size:32px;font-weight:bold;color:#0b3d91;text-align:center}
 </style></head><body>
 <header><h1>🎓 BrightPath</h1><p>Welcome to BrightPath</p></header>
 <main>
@@ -23,9 +24,24 @@ input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1px solid #c
 <a class="btn blue" href="#contact">Contact</a></section>
 
 <section class="card" id="masomo"><h2>📚 Grade 1 Masomo</h2>
-<p>Chagua somo. Kila somo lina maswali 40.</p>
-<div id="subjects"></div>
-<div id="quiz"></div></section>
+<div id="paywall">
+<p class="price">KSh 300 / mwezi</p>
+<p>Maswali 240: CRE, Environment, Creative Art, Mathematics, Kiswahili na English. Kila somo maswali 40.</p>
+<p><b>Hatua 1:</b> Lipa KSh 300 kwa M-Pesa <b>0140839027</b></p>
+<p><b>Hatua 2:</b> Tuma uthibitisho WhatsApp, utapewa unlock code yako.</p>
+<a class="btn green" target="_blank" href="https://wa.me/254140839027?text=Nimelipa%20KSh%20300%20ya%20Grade%201%20Masomo.%20Namba%20yangu%20ni%3A%20">💬 Nimeshalipa, nipe code</a>
+<label>Namba yako ya simu</label><input id="unlockPhone" type="tel" placeholder="07...">
+<label>Unlock code</label><input id="unlockCode" placeholder="BP...">
+<button class="btn" onclick="unlock()">🔓 Fungua Masomo</button>
+<p id="unlockMsg"></p>
+</div>
+<div id="lockedContent" style="display:none">
+<p id="expiryMsg"></p>
+<div id="subjects"></div><div id="quiz"></div>
+</div>
+<button class="btn blue" onclick="adminGen()">🔐 Mwalimu tu</button>
+<div id="adminOut"></div>
+</section>
 
 <section class="card" id="apply"><h2>Application Form</h2>
 <form id="appForm">
@@ -40,52 +56,28 @@ input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1px solid #c
 <button class="btn green" type="submit">Tuma kwa WhatsApp</button>
 <button class="btn blue" type="button" onclick="sendEmail()">Tuma kwa Email</button>
 </form></section>
-
 <section class="card" id="fees"><h2>Fees</h2><p>Wasiliana nasi kwa fees za darasa lako.</p></section>
 <section class="card" id="contact"><h2>Contact</h2><p>WhatsApp: 0140839027</p><p>Email: nabilkasina9269@gmail.com</p></section>
 </main>
 <script>
-function Q(s){return s.split("~").map(function(x){return x.split("|")})}
-var BANK={
-"CRE":Q("Who created the world?|God|Man|Angel|King~Who was the first man?|Adam|Noah|Moses|David~Who was the first woman?|Eve|Mary|Sarah|Ruth~Where was Jesus born?|Bethlehem|Nazareth|Egypt|Rome~Who was Jesus' mother?|Mary|Eve|Martha|Esther~Who was Jesus' earthly father?|Joseph|Peter|John|Paul~Jesus was born in a?|Manger|Palace|School|Temple~Who visited baby Jesus with gifts?|Wise men|Farmers|Soldiers|Fishermen~How many disciples did Jesus have?|12|7|10|3~Who built the ark?|Noah|Moses|Adam|Jonah~Noah built the ark because of?|Flood|Fire|War|Hunger~Who led Israelites from Egypt?|Moses|David|Solomon|Peter~Moses received the Ten?|Commandments|Books|Coins|Stones~Who killed Goliath?|David|Saul|Samson|Joshua~David played the?|Harp|Drum|Trumpet|Flute~Who was swallowed by a big fish?|Jonah|Peter|Paul|John~The holy book for Christians is?|Bible|Quran|Story book|Atlas~Christians worship in a?|Church|Mosque|Market|School~Christians pray to?|God|Idols|Kings|Angels~Jesus turned water into?|Wine|Milk|Oil|Juice~Jesus fed people with bread and?|Fish|Meat|Rice|Eggs~How many loaves did Jesus use?|5|2|7|12~Jesus healed the?|Sick|Rich only|Kings only|Soldiers~Jesus walked on?|Water|Fire|Clouds|Sand~Who baptized Jesus?|John|Peter|Paul|Moses~Jesus was baptized in River?|Jordan|Nile|Tana|Athi~Jesus died on the?|Cross|Tree|Stone|Boat~Jesus rose after how many days?|3|1|7|40~Who denied Jesus three times?|Peter|John|James|Thomas~Who betrayed Jesus?|Judas|Peter|Andrew|Philip~The first book of the Bible is?|Genesis|Exodus|Psalms|Matthew~God created light on day?|One|Two|Three|Seven~God rested on day?|Seven|One|Five|Ten~We should obey our?|Parents|Strangers|Thieves|Enemies~We should tell the?|Truth|Lies|Secrets|Stories~Jesus said love your?|Neighbour|Enemy only|Self only|Money~Who was the wisest king?|Solomon|David|Saul|Herod~Solomon asked God for?|Wisdom|Money|Land|Horses~The angel who visited Mary was?|Gabriel|Michael|Raphael|Uriel~Christmas celebrates Jesus'?|Birth|Death|Baptism|Wedding"),
-"Environment":Q("Plants need ___ to grow|Water|Plastic|Stones|Smoke~Plants need ___ from the sun|Light|Darkness|Cold|Noise~Which is a plant?|Tree|Dog|Cat|Hen~Which is an animal?|Goat|Mango|Chair|Book~We drink ___ water|Clean|Dirty|Muddy|Salty~We throw rubbish in a?|Dustbin|River|Road|Class~Trees give us?|Shade|Plastic|Iron|Glass~Which animal gives milk?|Cow|Hen|Dog|Cat~Which animal lays eggs?|Hen|Cow|Goat|Dog~We see with our?|Eyes|Ears|Nose|Hands~We hear with our?|Ears|Eyes|Mouth|Feet~We smell with our?|Nose|Ears|Eyes|Hair~Rain falls from?|Clouds|Trees|Houses|Cars~The sun rises in the?|Morning|Night|Evening|Midnight~At night we see the?|Moon|Sun|Rainbow|Cloud only~Which is a fruit?|Mango|Potato|Onion|Cabbage~Which is a vegetable?|Cabbage|Banana|Orange|Mango~Fish live in?|Water|Trees|Soil|Air~Birds use ___ to fly|Wings|Legs|Tail|Beak~A baby dog is a?|Puppy|Kitten|Calf|Chick~A baby cat is a?|Kitten|Puppy|Kid|Lamb~A baby cow is a?|Calf|Chick|Puppy|Kitten~We brush teeth with a?|Toothbrush|Comb|Spoon|Soap~We wash hands with water and?|Soap|Sand|Oil|Ash~Dirty water can make us?|Sick|Strong|Tall|Happy~Which weather is wet?|Rainy|Sunny|Windy|Cloudy~We wear warm clothes when it is?|Cold|Hot|Sunny|Dry~Plants grow in?|Soil|Air|Fire|Plastic~Roots hold the plant in the?|Soil|Sky|Water|House~Leaves are mostly?|Green|Red|Blue|Black~Which animal is wild?|Lion|Cow|Goat|Hen~Which animal is domestic?|Goat|Lion|Elephant|Zebra~Elephant is a ___ animal|Big|Small|Tiny|Short~An ant is a ___ animal|Small|Big|Tall|Heavy~We get eggs from a?|Hen|Cow|Pig|Sheep~We get wool from a?|Sheep|Cow|Hen|Dog~Honey comes from?|Bees|Ants|Flies|Birds~To keep school clean we?|Sweep|Throw litter|Spit|Break chairs~Cutting many trees is?|Bad|Good|Fun|Safe~Planting trees is?|Good|Bad|Wrong|Useless"),
-"Creative Art":Q("Which is a primary colour?|Red|Green|Purple|Pink~Blue and yellow make?|Green|Red|Black|Brown~Red and yellow make?|Orange|Green|Blue|White~Red and white make?|Pink|Grey|Green|Black~Black and white make?|Grey|Pink|Blue|Yellow~A circle is?|Round|Square|Long|Sharp~A square has ___ sides|4|3|2|5~A triangle has ___ sides|3|4|5|6~Which shape is round?|Circle|Square|Triangle|Rectangle~We draw with a?|Pencil|Stick|Stone|Spoon~We colour with?|Crayons|Water only|Sand|Chalk only~Clay is used for?|Modelling|Cooking|Washing|Reading~We sing with our?|Mouth|Hands|Feet|Eyes~We clap with our?|Hands|Feet|Head|Knees~A drum is beaten with?|Hands|Feet|Head|Mouth~Which is a musical instrument?|Drum|Chair|Book|Cup~Dancing is moving our?|Body|Books|Chairs|Desks~Which colour is the sky?|Blue|Red|Green|Yellow~Grass is?|Green|Blue|Red|Black~The sun is?|Yellow|Blue|Green|Purple~A banana is?|Yellow|Red|Blue|Black~An apple can be?|Red|Blue|Purple|Grey~We cut paper with?|Scissors|Knife|Needle|Ruler~We stick paper with?|Glue|Water|Oil|Sand~A straight line is?|Straight|Curved|Round|Zigzag~Which line is curved?|Wavy line|Straight line|Standing line|Sleeping line~Loud sound is?|High volume|Soft|Quiet|Silent~We should listen when teacher?|Sings|Shouts|Runs|Jumps~Acting a story is?|Role play|Drawing|Colouring|Modelling~We make patterns with?|Shapes|Water|Food|Stones only~Red, blue and yellow are ___ colours|Primary|Secondary|Dark|Light~Mixing colours gives a new?|Colour|Shape|Sound|Song~We paint with a?|Brush|Spoon|Stick|Fork~A shaker makes?|Sound|Light|Food|Water~Stamping uses a?|Stamp|Brush|Drum|Bell~Folding paper can make a?|Boat|Cup|Chair|Ball~We tie dye cloth with?|Colours|Water only|Soap|Oil~Beads are used to make?|Necklace|Shoes|Hat|Bag only~Which is a warm colour?|Red|Blue|Green|Purple~Which is a cool colour?|Blue|Red|Orange|Yellow"),
-"Mathematics":[],
-"Kiswahili":Q("Mtu mmoja, watu?|Wengi|Mmoja|Wawili tu|Hakuna~Mtoto mmoja, watoto?|Wengi|Mmoja|Kidogo|Kubwa~Jicho moja, macho?|Mawili|Moja|Matatu|Manne~Mkono mmoja, mikono?|Miwili|Mmoja|Mitatu|Minne~Kitabu kimoja, vitabu?|Vingi|Kimoja|Kidogo|Kikubwa~Kiti kimoja, viti?|Vingi|Kimoja|Kimoja tu|Hakuna~Nyumba moja, nyumba?|Nyingi|Moja|Kidogo|Kubwa~Simba ni?|Mnyama|Ndege|Samaki|Mtu~Ndege huruka kwa?|Mabawa|Miguu|Mikono|Mkia~Samaki huishi?|Maji|Mti|Ardhi|Nyumba~Jua huchomoza?|Asubuhi|Usiku|Jioni|Mchana tu~Mwezi huonekana?|Usiku|Asubuhi|Mchana|Jioni tu~Maji tunayokunywa yawe?|Safi|Machafu|Ya moto|Ya chumvi~Mama wa mama ni?|Bibi|Shangazi|Dada|Mke~Baba wa baba ni?|Babu|Mjomba|Kaka|Mume~Dada wa mama ni?|Shangazi|Bibi|Nyanya|Mama~Kaka wa mama ni?|Mjomba|Babu|Baba|Mwana~Mwalimu hufundisha?|Shuleni|Sokoni|Hospitali|Kanisani~Daktari hufanya kazi?|Hospitali|Shuleni|Sokoni|Shambani~Mkulima hulima?|Shamba|Barabara|Nyumba|Soko~Chakula cha asubuhi ni?|Kiamsha kinywa|Chakula cha jioni|Chai tu|Matunda tu~Tunda jekundu ni?|Tufaha|Ndizi|Embe|Chungwa~Ndizi ina rangi?|Njano|Nyekundu|Bluu|Kijani~Majani yana rangi?|Kijani|Nyekundu|Njano|Nyeusi~Anga lina rangi?|Bluu|Kijani|Nyekundu|Njano~Kinyume cha kubwa ni?|Ndogo|Refu|Nene|Nzito~Kinyume cha refu ni?|Fupi|Kubwa|Ndogo|Pana~Kinyume cha juu ni?|Chini|Mbele|Nyuma|Kando~Kinyume cha mbele ni?|Nyuma|Juu|Chini|Ndani~Kinyume cha ndani ni?|Nje|Juu|Chini|Mbele~Moja, mbili,?|Tatu|Nne|Tano|Sita~Jumatatu, Jumanne,?|Jumatano|Alhamisi|Ijumaa|Jumamosi~Siku ya kwanza ya wiki shuleni?|Jumatatu|Jumapili|Jumamosi|Ijumaa~Tunatumia ___ kuandika|Kalamu|Kijiko|Kisu|Uma~Tunatumia ___ kusoma|Kitabu|Sahani|Kikombe|Chupa~Mbuzi hutoa?|Maziwa|Mayai|Asali|Sukari~Kuku hutoa?|Mayai|Maziwa|Asali|Unga~Nyuki hutoa?|Asali|Maziwa|Mayai|Mafuta~Ng'ombe hutoa?|Maziwa|Mayai|Asali|Nyama tu~Habari yako? Jibu ni?|Nzuri|Asante|Kwaheri|Pole"),
-"English":Q("One book, two?|Books|Bookes|Book|Box~One cat, two?|Cats|Cates|Cat|Cups~One box, two?|Boxes|Boxs|Box|Books~One baby, two?|Babies|Babys|Baby|Bags~I ___ a boy|Am|Is|Are|Be~She ___ a girl|Is|Am|Are|Be~They ___ pupils|Are|Is|Am|Be~He ___ running|Is|Am|Are|Be~This is a?|Book|Books|Two books|Many books~These are?|Books|Book|A book|One book~Opposite of big is?|Small|Tall|Long|Fat~Opposite of tall is?|Short|Big|Small|Thin~Opposite of up is?|Down|In|On|Under~Opposite of in is?|Out|Up|Down|On~Opposite of hot is?|Cold|Warm|Dry|Wet~Opposite of day is?|Night|Morning|Evening|Noon~A dog says?|Woof|Moo|Meow|Baa~A cow says?|Moo|Woof|Meow|Quack~A cat says?|Meow|Moo|Woof|Roar~A lion?|Roars|Barks|Moos|Meows~We read a?|Book|Cup|Chair|Ball~We write with a?|Pencil|Spoon|Stick|Cup~We sit on a?|Chair|Table|Bed only|Floor only~We drink from a?|Cup|Plate|Book|Bag~Red, blue and?|Green|Table|Chair|Book~Monday, Tuesday,?|Wednesday|Friday|Sunday|Saturday~One, two,?|Three|Four|Five|Six~A is for?|Apple|Ball|Cat|Dog~B is for?|Ball|Apple|Egg|Fish~C is for?|Cat|Dog|Egg|Goat~D is for?|Dog|Cat|Fish|Hen~E is for?|Egg|Apple|Ball|Cat~F is for?|Fish|Goat|Hen|Dog~My name ___ John|Is|Am|Are|Be~Good morning, teacher. Reply?|Good morning|Good night|Goodbye|Sorry~Thank you. Reply?|You are welcome|Sorry|Goodbye|Please~Please give me a?|Pen|Pens many|Two pen|Penes~The sun is?|Hot|Cold|Wet|Dark~Water is for?|Drinking|Eating|Reading|Writing~A bird can?|Fly|Swim|Bark|Moo")
-};
-for(var i=1;i<=20;i++){var a=i%10+1,b=i%7+1;BANK["Mathematics"].push([a+" + "+b+" = ?",a+b,a+b+1,a+b-1,a+b+2])}
-for(var i=1;i<=10;i++){var a=i+5,b=i%5+1;BANK["Mathematics"].push([a+" - "+b+" = ?",a-b,a-b+1,a-b+2,a-b-1])}
-for(var i=1;i<=10;i++){BANK["Mathematics"].push(["What comes after "+i+"?",i+1,i+2,i-1,i+3])}
-
-var cur=[],idx=0,score=0,subj="";
-Object.keys(BANK).forEach(function(s){
-var b=document.createElement("button");b.className="btn blue";b.textContent=s+" (40)";
-b.onclick=function(){start(s)};document.getElementById("subjects").appendChild(b);
-});
-function start(s){subj=s;cur=BANK[s].slice();idx=0;score=0;show()}
-function show(){
-var box=document.getElementById("quiz");
-if(idx>=cur.length){box.innerHTML="<h3>"+subj+" imeisha!</h3><p>Score: <b>"+score+" / 40</b></p>";return}
-var q=cur[idx],opts=q.slice(1).sort(function(){return Math.random()-.5});
-box.innerHTML="<h3>"+subj+" - Swali "+(idx+1)+" / 40</h3><p><b>"+q[0]+"</b></p>";
-opts.forEach(function(o){
-var b=document.createElement("button");b.className="btn opt";b.textContent=o;
-b.onclick=function(){if(String(o)===String(q[1]))score++;idx++;show()};
-box.appendChild(b);
-});
+var SECRET="BrightPath300Secret2026";
+function norm(p){var d=String(p).replace(/\D/g,"");return d.slice(-9)}
+function hash(s){var h=7;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h.toString(36).toUpperCase().slice(-4).padStart(4,"0")}
+function makeCode(phone,expiry){var d=expiry.replace(/-/g,"");return "BP"+d+"-"+hash(norm(phone)+d+SECRET)}
+function verify(phone,code){
+code=String(code).trim().toUpperCase();
+var m=code.match(/^BP(\d{4})(\d{2})(\d{2})-([A-Z0-9]{4})$/);if(!m)return null;
+var expiry=m[1]+"-"+m[2]+"-"+m[3];
+if(makeCode(phone,expiry)!==code)return null;
+if(new Date(expiry+"T23:59:59")<new Date())return "expired";
+return expiry;
 }
-var installBtn=document.getElementById("installBtn");
-if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)installBtn.style.display="none";
-let installPrompt=null;
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e});
-window.addEventListener("appinstalled",function(){installBtn.style.display="none"});
-installBtn.onclick=async function(){
-if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
-else alert("Ku-install: Android Chrome bonyeza ⋮ chagua Install app. iPhone Safari bonyeza Share chagua Add to Home Screen.");
-};
-function getText(){return "BrightPath Application\nJina la Mwanafunzi: "+studentName.value+"\nJina la Mzazi: "+parentName.value+"\nSimu: "+phoneNumber.value+"\nEmail: "+parentEmail.value+"\nDarasa: "+className.value+"\nShule Anatoka: "+oldSchool.value+"\nUjumbe: "+message.value}
-appForm.onsubmit=function(e){e.preventDefault();window.open("https://wa.me/254140839027?text="+encodeURIComponent(getText()),"_blank")};
-function sendEmail(){location.href="mailto:nabilkasina9269@gmail.com?subject="+encodeURIComponent("BrightPath Application")+"&body="+encodeURIComponent(getText())}
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-</script></body></html>
+function showUnlocked(expiry){
+paywall.style.display="none";lockedContent.style.display="block";
+expiryMsg.innerHTML="✅ Masomo yamefunguka mpaka <b>"+expiry+"</b>";
+}
+function unlock(){
+var ex=verify(unlockPhone.value,unlockCode.value);
+if(ex==="expired"){unlockMsg.textContent="❌ Code imeisha muda. Lipa tena KSh 300.";return}
+if(!ex){unlockMsg.textContent="❌ Namba au code si sahihi. Angalia tena.";return}
+localStorage.setItem("bp_unlock",JSON.stringify({phone:norm(unlockPhone.value),code:unlockCode.value.trim
