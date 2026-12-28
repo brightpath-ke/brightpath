@@ -277,5 +277,22 @@ var c=CRE_EN[(i+g)%25];B.CRE.push(mk3(c[0],c[1],"None","I don't know",i));
 }
 return B;
 };
-</script></body>
+</script><script>
+var NAMES=["Amina","Brian","Chebet","David","Faith","Kamau","Lucy","Mutiso","Njeri","Otieno","Wanjiku","Kiptoo"];
+var ITEMS=["mangoes","oranges","exercise books","pencils","sweets","marbles","bottles of milk","loaves of bread"];
+var NAHAU=[["Kula chumvi nyingi","Kuwa mzee"],["Kufa moyo","Kukata tamaa"],["Kupiga moyo konde","Kujikaza"],["Kuwa na mkono mrefu","Kuwa mwizi"],["Kula mwata","Kula kwa pupa"],["Kutega sikio","Kusikiliza kwa makini"],["Kupoteza dira","Kuchanganyikiwa"],["Kuwa na roho juu","Kuwa na wasiwasi"],["Kujitoa mhanga","Kujitolea"],["Kupaka mafuta kwa mgongo wa chupa","Kudanganya"]];
+var METH2=[["Haraka haraka haina baraka","Usifanye mambo kwa pupa"],["Pole pole ndio mwendo","Uvumilivu huleta mafanikio"],["Penye nia pana njia","Ukitaka unaweza"],["Umoja ni nguvu","Kushirikiana huleta nguvu"],["Elimu ni ufunguo","Elimu hufungua fursa"],["Mvumilivu hula mbivu","Anayesubiri hupata mazuri"],["Haba na haba hujaza kibaba","Kidogo kidogo huwa kingi"],["Asiyesikia la mkuu huvunjika guu","Kupuuza ushauri huleta madhara"],["Mtoto umleavyo ndivyo akuavyo","Malezi huathiri tabia"],["Wakati ni mali","Tumia muda vizuri"]];
+genBank=function(g){
+var B={"English":[],"Kiswahili":[],"Maths":[],"Science":[],"CRE":[]};
+for(var i=0;i<50;i++){
+var n=NAMES[i%12],n2=NAMES[(i+5)%12],it=ITEMS[i%8];
+var a=(i%7+2)*g,b=(i%5+3)*g,c=i%9+2;
+// ENGLISH - tricky grammar in sentences
+if(i%5===0)B.English.push(mk3(n+" and "+n2+" ___ going to the market yesterday when it started raining. Choose the correct word:","were","was","is",i));
+else if(i%5===1)B.English.push(mk3("Choose the correct sentence:","Their books are over there on the table.","There books are over their on the table.","Their books are over their on the table.",i));
+else if(i%5===2){var v=PAST[i%25];B.English.push(mk3("Yesterday, "+n+" ___ home late after visiting grandmother. ("+v[0]+")",v[1],v[0]+"ed",v[0]+"s",i));}
+else if(i%5===3)B.English.push(mk3(n+" is taller than "+n2+", but "+NAMES[(i+2)%12]+" is the ___ of the three.","tallest","taller","more tall",i));
+else B.English.push(mk3("If "+n+" had studied harder, she ___ passed the examination easily.","would have","will","would has",i));
+// KISWAHILI - methali na nahau kwa maana
+if(g<=3){var k=KW2[(i+g)%25];B.Kiswahili.push(mk3("Mwalimu alisema: Tafsiri neno '"+k[0]+"' kwa Kiingereza. Jibu sahihi ni lip</body>
 </html>
