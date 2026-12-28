@@ -80,4 +80,23 @@ function unlock(){
 var ex=verify(unlockPhone.value,unlockCode.value);
 if(ex==="expired"){unlockMsg.textContent="❌ Code imeisha muda. Lipa tena KSh 300.";return}
 if(!ex){unlockMsg.textContent="❌ Namba au code si sahihi. Angalia tena.";return}
-localStorage.setItem("bp_unlock",JSON.stringify({phone:norm(unlockPhone.value),code:unlockCode.value.trim
+localStorage.setItem("bp_unlock",JSON.stringify({phone:unlockPhone.value,expiry:ex}));
+showUnlocked(ex);
+}
+function adminGen(){
+var pin=prompt("Weka PIN ya mwalimu");
+if(pin!=="300600"){alert("PIN si sahihi");return;}
+var phone=prompt("Weka namba ya mzazi");
+if(!phone)return;
+var d=new Date();d.setDate(d.getDate()+30);
+var exp=d.toISOString().slice(0,10);
+var code=makeCode(phone,exp);
+prompt("Code ya mzazi, i-copy:",code);
+}
+try{
+var saved=JSON.parse(localStorage.getItem("bp_unlock")||"null");
+if(saved&&saved.expiry&&new Date(saved.expiry+"T23:59:59")>=new Date()){showUnlocked(saved.expiry);}
+}catch(e){}
+</script>
+</body>
+</html>
