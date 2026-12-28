@@ -415,5 +415,35 @@ document.getElementById("adminOut").innerHTML=h;
 }catch(e){alert("Error: "+e.message);}
 }
 try{var sx=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(sx)showUnlocked2(sx.expiry);}catch(e){}
-</script></body>
+</script><script>
+genBank=function(g){
+var B={"English":[],"Kiswahili":[],"Maths":[],"Science":[],"CRE":[]};
+for(var i=0;i<50;i++){
+var n=NAMES[i%12],n2=NAMES[(i+5)%12];
+if(g<=3){
+var a=i%8+2,b=i%5+1;
+B.Maths.push(mkE(n+" has "+a+" mangoes. Mother gives her "+b+" more. How many mangoes does she have now?",String(a+b),String(a-b),String(a*b),String(b),"Ongeza: "+a+" + "+b+" = "+(a+b)+".",i));
+B.English.push(mkE("Choose the correct word: "+n+" ___ to school every day.","goes","go","going","gone","Kwa mtu mmoja tunasema goes.",i));
+B.Kiswahili.push(mkE(n+" anaenda shuleni. Neno 'shuleni' lina maana gani?","Mahali pa kusoma","Mahali pa kulala","Mahali pa kupika","Mahali pa kucheza tu","Shule ni mahali pa kusoma.",i));
+B.Science.push(mkE("Which animal gives us milk?","Cow","Dog","Cat","Chicken","Ngombe hutupa maziwa.",i));
+B.CRE.push(mkE("Who created you?","God","Teacher","Friend","Doctor","Mungu ndiye Muumba wetu.",i));
+}else if(g<=6){
+var a=(i%6+3)*g,b=(i%4+2)*g;
+B.Maths.push(mkE("A pen costs Ksh "+(a*10)+". "+n+" buys 3 pens and a book at Ksh "+(b*20)+". How much does she spend in total?",String(3*a*10+b*20),String(a*10+b*20),String(3*a*10),String(b*20),"Pens: 3 x "+(a*10)+", ongeza book "+(b*20)+".",i));
+B.English.push(mkE("Read: 'Although it was raining, "+n+" went to school.' Although shows:","Something unexpected happened","It was sunny","She stayed home","Rain stopped","Although huonyesha kinyume cha matarajio.",i));
+B.Kiswahili.push(mkE("Methali 'Haraka haraka haina baraka' inatufundisha:","Usifanye mambo kwa pupa","Kimbia haraka","Lala mapema","Kula sana","Kufanya kwa pupa huharibu kazi.",i));
+B.Science.push(mkE("Plant A in sunlight grew well, plant B in darkness turned yellow. Plants need ___ to make food.","Sunlight","Darkness","Stones","Sand","Mimea hutumia mwanga wa jua kutengeneza chakula.",i));
+B.CRE.push(mkE(n+" returned extra change although nobody saw. She showed:","Honesty","Pride","Jealousy","Laziness","Mwaminifu hufanya sahihi hata bila kuonekana.",i));
+}else{
+var a=i%7+3,b=i%5+2;
+B.Maths.push(mkE("Solve the simultaneous reasoning: "+n+" is "+a+" years older than "+n2+". In "+b+" years, their total age will be "+(2*b+a+20)+". How old is "+n2+" now?",String(10-b),String(10),String(a+10),String(b),"Weka umri wa "+n2+" kuwa x, wa "+n+" ni x+"+a+". Baada ya miaka "+b+" jumla ni 2x+"+a+"+"+(2*b)+".",i));
+B.English.push(mkE("Choose the sentence closest in meaning: 'Hardly had "+n+" arrived when the meeting started.'"," "+n+" arrived just before the meeting started."," "+n+" arrived long after the meeting.","The meeting started before "+n+" left home."," "+n+" did not attend the meeting.","Hardly...when huonyesha jambo lililotokea mara moja baada ya lingine.",i));
+B.Kiswahili.push(mkE("Katika sentensi 'Kitabu kilichonunuliwa jana kimepotea', neno 'kilichonunuliwa' ni:","Kitenzi katika hali ya kutendwa","Nomino","Kivumishi cha pekee","Kielezi cha mahali","Ki-li-cho-nunuliwa: ki ni kiambishi cha ngeli, li ni wakati uliopita, cho ni kirejeshi.",i));
+B.Science.push(mkE("In an experiment, learners changed only the type of soil, but kept water, light and seed type the same. The type of soil is the:","Independent variable","Dependent variable","Controlled variable","Conclusion","Kitu unachobadilisha mwenyewe ni independent variable. Matokeo ni dependent.",i));
+B.CRE.push(mkE(n+" refused to join friends in cheating during an exam, even though she might fail. This BEST shows:","Integrity","Generosity","Patience","Humility","Integrity ni kusimama na ukweli hata ukiwa na hasara.",i));
+}
+}
+return B;
+};
+  </script></body>
 </html>
