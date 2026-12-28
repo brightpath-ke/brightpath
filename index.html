@@ -396,5 +396,24 @@ return B;
 var NAMES=["Amina","Brian","Chebet","David","Faith","Kamau","Lucy","Mutiso","Njeri","Otieno","Wanjiku","Kiptoo"];
 var METH2=[["Haraka haraka haina baraka","Usifanye mambo kwa pupa"],["Pole pole ndio mwendo","Uvumilivu huleta mafanikio"],["Penye nia pana njia","Ukitaka unaweza"],["Umoja ni nguvu","Kushirikiana huleta nguvu"],["Elimu ni ufunguo","Elimu hufungua fursa"],["Mvumilivu hula mbivu","Anayesubiri hupata mazuri"],["Haba na haba hujaza kibaba","Kidogo kidogo huwa kingi"],["Asiyesikia la mkuu huvunjika guu","Kupuuza ushauri huleta madhara"],["Mtoto umleavyo ndivyo akuavyo","Malezi huathiri tabia"],["Wakati ni mali","Tumia muda vizuri"]];
 if(typeof CRE_EN==="undefined"){var CRE_EN=[["Who created the world?","God"],["Where was Jesus born?","Bethlehem"]];}
+</script><script>
+var BANK2={},curGrade=1;
+function showUnlocked2(expiry){
+document.getElementById("paywall").style.display="none";
+document.getElementById("lockedContent").style.display="block";
+document.getElementById("expiryMsg").textContent="Masomo yamefunguka mpaka "+expiry;
+var h="<h3>Chagua Grade</h3>";
+for(var g=1;g<=9;g++)h+="<button onclick=chooseGrade("+g+") style='display:block;width:100%;margin:8px 0;padding:14px;font-size:18px'>Grade "+g+"</button>";
+document.getElementById("adminOut").innerHTML=h;
+}
+function chooseGrade(g){
+try{
+curGrade=g;BANK2=genBank(g);
+var h="<h3>Grade "+g+" - Chagua Somo</h3>";
+for(var s in BANK2)h+="<button onclick=startQuiz2('"+s+"') style='display:block;width:100%;margin:8px 0;padding:14px;font-size:18px'>"+s+" ("+BANK2[s].length+")</button>";
+document.getElementById("adminOut").innerHTML=h;
+}catch(e){alert("Error: "+e.message);}
+}
+try{var sx=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(sx)showUnlocked2(sx.expiry);}catch(e){}
 </script></body>
 </html>
