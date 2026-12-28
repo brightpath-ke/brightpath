@@ -224,5 +224,34 @@ h+="<button onclick=showUnlocked2(document.getElementById('expiryMsg').textConte
 document.getElementById("adminOut").innerHTML=h;
 }
 try{var s7=JSON.parse(localStorage.getItem("bp_unlock")||"null");if(s7&&new Date(s7.expiry+"T23:59:59")>=new Date())showUnlocked2(s7.expiry);}catch(e){}
+</script><script>
+var PAST=[["go","went"],["eat","ate"],["see","saw"],["write","wrote"],["take","took"],["come","came"],["give","gave"],["run","ran"],["speak","spoke"],["teach","taught"],["buy","bought"],["think","thought"],["catch","caught"],["bring","brought"],["begin","began"],["drink","drank"],["sing","sang"],["swim","swam"],["break","broke"],["choose","chose"],["drive","drove"],["forget","forgot"],["grow","grew"],["know","knew"],["throw","threw"]];
+var HARD=[["ancient","old"],["brave","courageous"],["rapid","fast"],["silent","quiet"],["wealthy","rich"],["difficult","hard"],["begin","commence"],["end","finish"],["happy","joyful"],["angry","furious"],["big","enormous"],["small","tiny"],["smart","intelligent"],["strong","powerful"],["weak","feeble"],["bright","shining"],["dark","gloomy"],["correct","accurate"],["wrong","incorrect"],["safe","secure"],["dangerous","risky"],["polite","courteous"],["rude","impolite"],["honest","truthful"],["lazy","idle"]];
+var METH=[["Haraka haraka haina","Baraka"],["Pole pole ndio","Mwendo"],["Asiyesikia la mkuu huvunjika","Guu"],["Maji yakimwagika hayazoleki maana yake usiharibu","Fursa"],["Mtoto umleavyo ndivyo","Akuavyo"],["Penye nia pana","Njia"],["Umoja ni","Nguvu"],["Elimu ni","Ufunguo"],["Wakati ni","Mali"],["Afya ni","Utajiri"],["Mvumilivu hula","Mbivu"],["Kikulacho ki nguoni","Mwako"],["Fimbo ya mbali haiui","Nyoka"],["Asante ya punda ni","Mateke"],["Mchagua jembe si","Mkulima"],["Damu ni nzito kuliko","Maji"],["Haba na haba hujaza","Kibaba"],["Mgeni njoo mwenyeji","Apone"],["Paka akiondoka panya","Hutawala"],["Sikio la kufa halisikii","Dawa"],["Maji ya moto hayaunguzi","Nyumba"],["Kawia ufike maana yake","Usikimbilie"],["Ndege mjanja hunaswa na","Tunza"],["Ukipanda upepo utavuna","Dhoruba"],["Mti mkuu ukianguka ndege","Hutawanyika"]];
+var SCIU=[["Maji huchemka kwa nyuzi","100"],["Gesi tunayopumua ndani ni","Oksijeni"],["Gesi tunayotoa nje ni","Kaboni dioksidi"],["Sayari kubwa zaidi ni","Jupiter"],["Sayari nyekundu ni","Mars"],["Chombo cha kupima joto ni","Thermometer"],["Nguvu inayovuta vitu chini ni","Uvutano"],["Moyo una vyumba","Vinye"],["Damu nyekundu hubeba","Oksijeni"],["Kiungo cha kusaga chakula ni","Tumbo"],["Mifupa ya mwili wa mtu mzima ni","206"],["Kiwango cha maji mwilini ni","Asilimia 70"],["Umeme hupimwa kwa","Volts"],["Mwanga husafiri kwa kasi ya","Km 300,000 kwa sekunde"],["Sauti haiwezi kusafiri","Utupu"],["Asidi hugeuza litmus kuwa","Nyekundu"],["Alkali hugeuza litmus kuwa","Bluu"],["Mmea hutengeneza chakula kwa mchakato wa","Photosynthesis"],["Seli ni kitengo cha","Uhai"],["DNA hubeba","Taarifa za kurithi"],["Virusi husababisha","Mafua"],["Bakteria wengine husababisha","Kipindupindu"],["Chanjo hulinda dhidi ya","Magonjwa"],["Mbolea ya nitrojeni husaidia","Majani"],["Udongo wa mfinyanzi hushika","Maji"]];
+function genBank(g){
+var B={"English":[],"Kiswahili":[],"Maths":[],"Science":[],"CRE":[]};
+for(var i=0;i<50;i++){
+if(g<=3){var p=OPP[(i+g)%25];B.English.push(i%2?mk3("Opposite of "+p[0]+" is?",p[1],"big","hot",i):mk3("Plural of "+PLU[(i+g)%25][0]+" is?",PLU[(i+g)%25][1],PLU[(i+g)%25][0]+"s",PLU[(i+g)%25][0]+"es",i));}
+else if(g<=6){var v=PAST[i%25];B.English.push(i%2?mk3("Past tense of "+v[0]+" is?",v[1],v[0]+"ed",v[0]+"s",i):mk3("Synonym of "+HARD[i%25][0]+" is?",HARD[i%25][1],"bad","slow",i));}
+else{var v=PAST[(i+7)%25];B.English.push(i%3===0?mk3("She ___ to school yesterday ("+v[0]+")",v[1],v[0],v[0]+"s",i):i%3===1?mk3("Synonym of "+HARD[(i+5)%25][0]+" is?",HARD[(i+5)%25][1],"weak","poor",i):mk3("Choose correct: Neither of the boys ___ present","was","were","are",i));}
+if(g<=3){var k=KW2[(i+g)%25];B.Kiswahili.push(mk3(k[0]+" kwa Kiingereza ni?",k[1],"Water","Book",i));}
+else{var m=METH[i%25];B.Kiswahili.push(mk3("Kamilisha methali: "+m[0]+"...",m[1],"Maji","Safari",i));}
+var a=i%9+2,b=(i+g)%9+2;
+if(g===1)B.Maths.push(mk3(a+" + "+b+" = ?",String(a+b),String(a+b+1),String(a+b-1),i));
+else if(g===2)B.Maths.push(i%2?mk3((a+b+10)+" - "+b+" = ?",String(a+10),String(a+9),String(a+11),i):mk3(a+" x "+b+" = ?",String(a*b),String(a*b+a),String(a*b-2),i));
+else if(g===3)B.Maths.push(i%2?mk3((a*b)+" / "+b+" = ?",String(a),String(a+1),String(a-1),i):mk3(a*10+" + "+b*10+" = ?",String((a+b)*10),String((a+b)*10+10),String((a+b)*10-10),i));
+else if(g===4)B.Maths.push(i%2?mk3("1/2 of "+(a*2)+" = ?",String(a),String(a+1),String(a*2),i):mk3(a*100+" + "+b*10+" = ?",String(a*100+b*10),String(a*100+b),String(a*10+b*10),i));
+else if(g===5)B.Maths.push(i%2?mk3("3/4 of "+(a*4)+" = ?",String(a*3),String(a*2),String(a*4),i):mk3(a+".5 + "+b+".5 = ?",String(a+b+1),String(a+b),String(a+b+2),i));
+else if(g===6)B.Maths.push(i%2?mk3("10% of "+(a*100)+" = ?",String(a*10),String(a),String(a*100),i):mk3("LCM of "+a+" and "+b+" (approx) choose multiple of both",String(a*b),String(a+b),String(a-b),i));
+else if(g===7)B.Maths.push(i%2?mk3("If x + "+a+" = "+(a+b)+", x = ?",String(b),String(a),String(a+b),i):mk3("25% of "+(a*40)+" = ?",String(a*10),String(a*20),String(a*5),i));
+else if(g===8)B.Maths.push(i%2?mk3("2x = "+(a*2)+", x = ?",String(a),String(a*2),String(a+2),i):mk3(a+" squared = ?",String(a*a),String(a*2),String(a*a+a),i));
+else B.Maths.push(i%3===0?mk3("3x + "+a+" = "+(3*b+a)+", x = ?",String(b),String(a),String(b+1),i):i%3===1?mk3("Square root of "+(a*a)+" = ?",String(a),String(a*a),String(a+1),i):mk3("Hypotenuse of 3-4 triangle is?","5","6","7",i));
+if(g<=3){var s=SCI[(i+g)%30];B.Science.push(mk3(s[0]+" nini?",s[1],"Mawe","Chuma",i));}
+else{var s=SCIU[i%25];B.Science.push(mk3(s[0]+"?",s[1],"Hakuna","Sijui",i));}
+var c=CRE2[(i+g)%25];B.CRE.push(mk3(c[0],c[1],"Hakuna","Sijui",i));
+}
+return B;
+}
 </script></body>
 </html>
